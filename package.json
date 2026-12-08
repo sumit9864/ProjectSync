@@ -1,0 +1,10 @@
+{
+  "name": "projectsync",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.34.3",
+  "type": "module",
+  "devDependencies": {
+    "prettier": "^3.9.9"
+  }
+}
