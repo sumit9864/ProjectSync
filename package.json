@@ -4,7 +4,18 @@
   "version": "0.0.0",
   "packageManager": "pnpm@10.34.3",
   "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
   "devDependencies": {
-    "prettier": "^3.9.9"
+    "@types/node": "26.6.4",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "prettier": "^3.9.9",
+    "typescript": "^5.5.3"
   }
 }
