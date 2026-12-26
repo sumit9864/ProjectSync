@@ -1,4 +1,4 @@
-﻿# ProjectSync
+# ProjectSync
 
 ProjectSync is a student final-year project tracking and management platform. It streamlines the lifecycle of academic projects by connecting students, mentors, and administrators in a single interface.
 
@@ -6,7 +6,7 @@ ProjectSync is a student final-year project tracking and management platform. It
 
 The project consists of two separate servers:
 1. **Frontend**: Next.js React application (runs on port 3000)
-2. **Backend**: Express.js server with persistent database storage (runs on port 3001)
+2. **Backend**: Express.js mock server with in-memory state (runs on port 3001)
 
 ## Running Locally
 
@@ -40,7 +40,7 @@ npm run dev
 
 ## Demo Accounts
 
-The frontend interacts with the backend database. The following credentials are valid for login:
+The frontend interacts with the backend mock database. The following credentials are valid for login:
 
 - **Admin**: `admin@university.edu` / `password`
 - **Mentor**: `mentor@university.edu` / `password`
@@ -49,14 +49,12 @@ The frontend interacts with the backend database. The following credentials are 
 ## Current Status
 
 - **Frontend**: ✅ Complete. Built with Next.js, React, and Tailwind CSS.
-- **Backend (Mock & API)**: ✅ Complete. Express server enforcing business logic and routing.
-- **Backend (Database)**: ⏳ In Progress. Added persistent JSON file database schema (`backend/src/lib/db.ts`) and data folder. Full PostgreSQL + Prisma migration in Phase 3.
+- **Backend (Mock)**: ✅ Complete (Phase 2). Express server enforcing business logic and persisting state in-memory across the session. (Mock data is in `backend/src/mockData/`).
+- **Backend (Database)**: ⏳ Pending (Phase 3). Will migrate to PostgreSQL + Prisma.
 
 ## Folder Structure
 
-- `backend/`: Express.js server, route handlers, and database layer.
-  - `backend/data/`: Persistent database store (`db.json` excluded via `.gitignore`).
-  - `backend/src/lib/`: Database configuration (`db.ts`), JWT, and audit utilities.
+- `backend/`: Express.js server, route handlers, and in-memory data store.
 - `src/components/`: Reusable UI components (buttons, cards, forms) and shells.
 - `src/screens/`: Page-level components separated by role (`student`, `mentor`, `admin`).
 - `src/lib/`: Utility functions (formatting, `apiClient.ts` wrapper).
