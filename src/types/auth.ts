@@ -72,8 +72,9 @@ export interface AuthHandlers {
 // ── Full context shape (state + handlers) ──────────────────────────────────────
 export type AuthContextValue = AuthState & AuthHandlers;
 
-export type AuthSession = {
-  email: string;
-  name: string;
-  role: AuthRole;
-};
+// ── Legacy compat alias ────────────────────────────────────────────────────────
+/**
+ * @deprecated Use AuthUser instead. Kept only for backward-compat with
+ * existing components that reference AuthSession until they are updated.
+ */
+export type AuthSession = Pick<AuthUser, 'name' | 'email' | 'role'>;
